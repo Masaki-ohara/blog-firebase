@@ -1,12 +1,12 @@
 // Firebase SDK
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+// import { getAnalytics } from "firebase/analytics";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 // Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBUpcfHfGIx2s1-Dq6P_jB1i-Fuoqd6RhsA",
+  apiKey: "AIzaSyBUpcfHfGIx2s1-Dq6P_jB1i-Fuoqd6Rhs",
   authDomain: "blog-a7a97.firebaseapp.com",
   projectId: "blog-a7a97",
   storageBucket: "blog-a7a97.firebasestorage.app",
@@ -19,7 +19,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 
 // Analytics
-const analytics = getAnalytics(app);
+// const analytics = getAnalytics(app);
 
 // Authentication
 const auth = getAuth(app);
