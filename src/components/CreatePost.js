@@ -3,11 +3,20 @@ import { useState } from "react";
 import { addDoc, collection } from "firebase/firestore";
 import { db, auth } from "../firebase.js";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
 
-const CreatePost = () => {
+const CreatePost = ({ isAuth }) => {
   const [title, setTitle] = useState();
   const [postText, setPostText] = useState();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isAuth) {
+      toast.error("ログインしてください");
+      navigate("/login");
+    }
+  }, []);
 
   const createPost = async () => {
     await addDoc(collection(db, "posts"), {
